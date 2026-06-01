@@ -60,8 +60,8 @@ If you prefer one file, append StyleSeed's rules to your existing `DESIGN.md`:
 # DESIGN.md
 
 ## UI Design System
-See `seed/DESIGN-LANGUAGE.md` for all 69 visual design rules.
-See `seed/CLAUDE.md` for component usage guide.
+See `DESIGN-LANGUAGE.md` for all 69 visual design rules.
+See `CLAUDE.md` for component usage guide.
 
 Key rules:
 - Single accent color (#721FE5), active/selected states only
@@ -106,9 +106,9 @@ If you want to create a custom `DESIGN.md` for your project that incorporates St
 This project uses StyleSeed (toss seed) for UI components and visual design.
 
 ### Key References
-- Visual rules: `seed/DESIGN-LANGUAGE.md` (69 rules)
-- Component guide: `seed/CLAUDE.md` (31 primitives + 16 patterns)
-- Skills: 10 slash commands (/ui-page, /ui-component, etc.)
+- Visual rules: `DESIGN-LANGUAGE.md` (69 rules)
+- Component guide: `CLAUDE.md` (33 primitives + patterns)
+- Skills: 14 slash commands (/ss-page, /ss-component, etc.)
 
 ### Project-Specific Overrides
 - Brand color: #3B82F6 (blue, changed from default purple)
@@ -118,7 +118,7 @@ This project uses StyleSeed (toss seed) for UI components and visual design.
 ### Component Usage
 When building UI:
 1. Check if a seed component exists first
-2. Use /ui-review to validate compliance
+2. Use /ss-review to validate compliance
 3. Follow the information pyramid for page layout
 4. Never place content outside cards
 

@@ -1,220 +1,197 @@
 # Claude Code Skills
 
-StyleSeed ships with **10 slash commands** (skills) for Claude Code: 6 for UI generation and 4 for UX auditing.
+StyleSeed ships **14 slash commands** (skills) for Claude Code and Cursor. They cover the whole UI workflow: set up a project, generate UI, apply motion, then review and audit it.
+
+> **Heads up:** older docs referred to `/ui-*` and `/ux-*` commands. Those were renamed — **every skill now uses the `/ss-` prefix** (e.g. `/ss-page`, not `/ui-page`). If a `/ss-*` command doesn't appear, see [Installing the skills](#installing-the-skills) at the bottom.
+
+After installing (see [Getting Started](Getting-Started)), type `/` in Claude Code and you'll see all 14. Each lives in `.claude/skills/<name>/SKILL.md`.
 
 ---
 
-## UI Skills (6)
+## At a glance
 
-### `/ui-page` -- Scaffold a Full Page
-
-Generates a complete mobile page with TopBar, sections, and BottomNav, following the information pyramid and section type rules.
-
-```
-/ui-page Dashboard main dashboard with revenue, orders, and charts
-/ui-page Settings app settings with profile, notifications, and theme
-/ui-page OrderDetail order detail page showing status, items, and tracking
-```
-
-**What it produces**: A full `.tsx` file with `PageShell`, `TopBar`, `PageContent` (with appropriate section types), and `BottomNav`. All spacing, padding, and structure rules are pre-applied.
-
----
-
-### `/ui-component` -- Generate a New Component
-
-Creates a new UI component following design system conventions: `data-slot` attribute, `cn()` for className merging, CVA for variants, proper TypeScript typing.
-
-```
-/ui-component PriceTag a price display with large number and small unit
-/ui-component StatusIndicator a colored dot + text status display
-/ui-component MetricRow a horizontal row with label, value, and trend
-```
-
-**What it produces**: A component file with proper exports, variant support, accessibility attributes, and design token usage.
+| Skill | What it does |
+|-------|--------------|
+| `/ss-setup` | Interactive setup wizard for a new or existing project |
+| `/ss-component` | Generate a new UI component following design-system conventions |
+| `/ss-pattern` | Generate a composed pattern (grid, list, form section, chart card) |
+| `/ss-page` | Scaffold a full mobile page/screen |
+| `/ss-flow` | Design user flows and navigation structure |
+| `/ss-copy` | Generate UX microcopy (buttons, errors, empty states, toasts) |
+| `/ss-feedback` | Add loading / success / error / empty states |
+| `/ss-motion` | Apply a named motion — a seed or a keyword move |
+| `/ss-tokens` | View, add, or modify design tokens |
+| `/ss-review` | Review UI for design-system compliance |
+| `/ss-lint` | Quick automated lint for common violations |
+| `/ss-a11y` | Accessibility audit and auto-fix |
+| `/ss-audit` | UX audit using Nielsen's heuristics |
+| `/ss-update` | Pull the latest StyleSeed engine into your project |
 
 ---
 
-### `/ui-pattern` -- Generate a Composed Pattern
+## Generate
 
-Creates a higher-level pattern by composing existing primitives. Follows the 4 section type rules.
+### `/ss-page` — Scaffold a Full Page
+
+Generates a complete mobile page with TopBar, sections, and BottomNav, following the information pyramid and section-type rules.
 
 ```
-/ui-pattern grid-2col KPI card grid with 4 metrics
-/ui-pattern list-section recent orders list with status badges
-/ui-pattern chart-section area chart with period toggle and bottom stats
+/ss-page Dashboard main dashboard with revenue, orders, and charts
+/ss-page Settings app settings with profile, notifications, and theme
 ```
 
-**What it produces**: A composed pattern using existing `StatCard`, `SectionCard`, `ListItem`, `ChartCard`, etc. Handles spacing, dividers, and responsive rules.
+**Produces:** a full `.tsx` file with `PageShell`, `TopBar`, `PageContent`, and `BottomNav`. Spacing, padding, and structure rules are pre-applied.
+
+### `/ss-component` — Generate a New Component
+
+Creates a component following conventions: `data-slot` attribute, `cn()` for className merging, CVA for variants, proper TypeScript typing.
+
+```
+/ss-component PriceTag a price display with large number and small unit
+/ss-component StatusIndicator a colored dot + text status display
+```
+
+### `/ss-pattern` — Generate a Composed Pattern
+
+Composes existing primitives into a higher-level pattern.
+
+```
+/ss-pattern grid-2col KPI card grid with 4 metrics
+/ss-pattern chart-section area chart with period toggle and bottom stats
+```
+
+### `/ss-flow` — Design a User Flow
+
+Designs the navigation structure and step sequence for a multi-step flow.
+
+```
+/ss-flow checkout multi-step checkout
+/ss-flow onboarding first-run setup
+```
+
+### `/ss-copy` — Generate UX Microcopy
+
+Writes button labels, error messages, empty states, and toasts in a casual-but-polite voice.
+
+```
+/ss-copy empty-state no orders yet
+/ss-copy error payment failed
+```
+
+### `/ss-feedback` — Add Feedback States
+
+Adds the loading / success / error / empty states a component is missing.
+
+```
+/ss-feedback src/app/Checkout.tsx
+```
 
 ---
 
-### `/ui-review` -- Review UI for Compliance
+## Motion
 
-Audits an existing component or page against all 69 design rules. Reports violations and suggests fixes.
+### `/ss-motion` — Apply a Named Motion
+
+Applies a StyleSeed motion to an element — either one of the **5 personality seeds** (`spring` / `silk` / `snap` / `float` / `pulse` × entrance / exit / hover / press / layout) or a **keyword move** from the motion library (`toggle-flip`, `reveal-blur`, `tilt-3d`, `glow-pulse`, `confetti-pop`, …).
 
 ```
-/ui-review src/app/Dashboard.tsx
-/ui-review src/components/patterns/my-card.tsx
+/ss-motion spring hover src/components/Button.tsx   # seed + context
+/ss-motion toggle-flip                              # a keyword move
+/ss-motion "make this card tilt in 3D on hover"     # plain language
 ```
 
-**What it checks**:
-- Color compliance (5-level grayscale, no #000, accent usage)
-- Typography (2:1 number-unit ratio, uppercase labels, tracking)
-- Layout (space-y-6, mx-6/px-6, card padding, section types)
-- Forbidden patterns (content outside cards, dividers between sections, CTA in cards)
-- Interaction rules (static cards, proper transition values)
+Every motion comes from one source of truth, so the same keyword produces the same feel across every page. Preview and copy them at the live [Motion Keywords gallery](https://styleseed-demo.vercel.app/motion).
 
 ---
 
-### `/ui-tokens` -- Query and Modify Design Tokens
+## Review & Audit
 
-View, search, add, or update design tokens in the system.
+### `/ss-review` — Design-System Compliance Review
+
+Audits a component or page against the 69 design rules and reports violations with fixes.
 
 ```
-/ui-tokens list color          # List all color tokens
-/ui-tokens list typography     # List all type scale tokens
-/ui-tokens list spacing        # List spacing tokens
-/ui-tokens add color semantic  # Add a new semantic color
-/ui-tokens update brand #3B82F6  # Change brand color to blue
+/ss-review src/app/Dashboard.tsx
 ```
 
-**What it does**: Reads from `tokens/*.json` and `css/theme.css`. When modifying, updates both the JSON source and the CSS implementation.
+Checks color (grayscale + single accent, no pure black), typography (2:1 number-unit ratio, tracking), layout (`space-y-6`, `mx-6`/`px-6`, section types), forbidden patterns, and interaction rules.
+
+### `/ss-lint` — Quick Lint
+
+A fast pass for the most common violations — seconds, not a full review.
+
+```
+/ss-lint src/app/Dashboard.tsx
+```
+
+### `/ss-a11y` — Accessibility Audit
+
+Audits for accessibility issues and auto-fixes what it safely can.
+
+```
+/ss-a11y src/components/patterns/stat-card.tsx
+```
+
+Checks touch targets (≥44×44px), focus rings, WCAG-AA contrast, screen-reader attributes, `prefers-reduced-motion`, image alt text, and label associations.
+
+### `/ss-audit` — UX Audit
+
+Evaluates a screen against Nielsen's 10 usability heuristics and modern mobile UX best practices.
+
+```
+/ss-audit src/app/Dashboard.tsx
+```
 
 ---
 
-### `/ui-a11y` -- Accessibility Audit
+## Tokens & Maintenance
 
-Audits a component or page for accessibility issues and auto-fixes what it can.
+### `/ss-tokens` — Query & Modify Tokens
+
+View, search, add, or update design tokens. Edits both the JSON source and the CSS implementation.
 
 ```
-/ui-a11y src/components/patterns/stat-card.tsx
-/ui-a11y src/app/Dashboard.tsx
+/ss-tokens list color
+/ss-tokens update brand #3B82F6
 ```
 
-**What it checks**:
-- Touch targets (44x44px minimum)
-- Focus ring (`focus-visible:ring-2`)
-- Color contrast (WCAG AA)
-- Screen reader attributes (`aria-label`, `role`, `sr-only`)
-- Motion reduction (`prefers-reduced-motion`)
-- Image alt text
-- Form label associations
+### `/ss-setup` — Setup Wizard
+
+Interactive wizard that configures StyleSeed for your project — copies the engine, picks a skin, wires up `theme.css`, and verifies the skills are installed. Start here for a new project.
+
+```
+/ss-setup
+```
+
+### `/ss-update` — Update the Engine
+
+Analyzes what's outdated in your project and pulls the latest StyleSeed engine (new rules, components, seeds) safely.
+
+```
+/ss-update
+```
 
 ---
 
-## UX Skills (4)
+## Installing the skills
 
-These skills are based on established UX principles: Nielsen's 10 Heuristics, Fitts's Law, Hick's Law, and general usability patterns.
+The slash commands only appear once the skill folders are in your project's `.claude/skills/` directory. The easiest path:
 
-### `/ux-heuristics` -- Nielsen's Heuristic Evaluation
+```bash
+# 1. Get StyleSeed
+git clone https://github.com/bitjaru/styleseed.git /tmp/styleseed
 
-Evaluates a page or flow against Jakob Nielsen's 10 usability heuristics.
+# 2. Copy the skills into your project (run from your project root)
+mkdir -p .claude/skills
+cp -r /tmp/styleseed/engine/.claude/skills/* .claude/skills/
 
-```
-/ux-heuristics src/app/Dashboard.tsx
-/ux-heuristics src/app/Checkout.tsx
-```
-
-**What it evaluates**:
-
-| Heuristic | What It Checks |
-|-----------|---------------|
-| Visibility of system status | Loading states, progress indicators, feedback |
-| Match between system and real world | Language, metaphors, natural ordering |
-| User control and freedom | Undo/redo, back navigation, cancel options |
-| Consistency and standards | Design token usage, component patterns |
-| Error prevention | Form validation, confirmation dialogs |
-| Recognition over recall | Labels, icons, visible options |
-| Flexibility and efficiency | Shortcuts, defaults, customization |
-| Aesthetic and minimalist design | Information density, clutter |
-| Error recovery | Error messages, recovery paths |
-| Help and documentation | Tooltips, empty states, onboarding |
-
----
-
-### `/ux-fitts` -- Fitts's Law Analysis
-
-Analyzes interactive element sizes and distances for ease of targeting.
-
-```
-/ux-fitts src/app/Dashboard.tsx
+# 3. Copy the design language reference (optional but recommended)
+cp /tmp/styleseed/engine/DESIGN-LANGUAGE.md .claude/DESIGN-LANGUAGE.md
 ```
 
-**What it checks**:
-- Button/link sizes (minimum 44x44px touch target)
-- Distance between related actions (closer = easier)
-- CTA prominence (primary action should be largest)
-- Edge/corner placement (edges are easier to hit on mobile)
+Then **restart Claude Code** (or reload the window) and type `/` — the 14 `/ss-*` commands will be listed. Run `/ss-setup` to finish wiring up the engine and a skin.
 
----
-
-### `/ux-hick` -- Hick's Law Analysis
-
-Evaluates decision complexity and choice overload.
-
-```
-/ux-hick src/app/Settings.tsx
-```
-
-**What it checks**:
-- Number of choices per screen (fewer = faster decisions)
-- Navigation depth vs breadth
-- Option grouping and categorization
-- Progressive disclosure usage
-
----
-
-### `/ux-flow` -- User Flow Analysis
-
-Evaluates a multi-step flow for friction, drop-off risk, and clarity.
-
-```
-/ux-flow src/app/onboarding/
-/ux-flow src/app/checkout/
-```
-
-**What it checks**:
-- Step count and progress indication
-- Cognitive load per step
-- Required vs optional fields
-- Back navigation and state preservation
-- Error recovery at each step
-
----
-
-## Skill Output Format
-
-All skills produce structured output:
-
-```
-## [Skill Name] Report
-
-### Summary
-Brief overview of findings.
-
-### Issues Found
-1. **[Severity]** Description of issue
-   - Location: `file:line`
-   - Fix: Suggested solution
-
-### Passed Checks
-- Check 1
-- Check 2
-
-### Recommendations
-- Optional improvement 1
-- Optional improvement 2
-```
-
-Severity levels: `Critical` (must fix), `Warning` (should fix), `Info` (nice to have).
-
----
-
-## Registering Skills
-
-Skills are registered automatically when StyleSeed's CLAUDE.md is in your project root. Claude Code reads the skill definitions and makes the slash commands available.
-
-If skills are not appearing, verify:
-1. `CLAUDE.md` is in the project root
-2. The `.claude/` directory contains skill configurations
-3. Claude Code has been restarted after adding the files
+**Troubleshooting — "the command doesn't exist":**
+1. Confirm the folders exist: `ls .claude/skills/` should show `ss-page`, `ss-component`, etc.
+2. Make sure you're using the `/ss-` prefix (not the old `/ui-` / `/ux-` names).
+3. Restart Claude Code after copying the files — skills are loaded at startup.
