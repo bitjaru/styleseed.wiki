@@ -1,6 +1,6 @@
 # Using with awesome-design-md
 
-[awesome-design-md](https://github.com/nicepkg/awesome-design-md) (23K+ stars) is a popular collection of `DESIGN.md` files that give AI coding tools context about design systems, frameworks, and coding conventions. StyleSeed is fully compatible and designed to complement it.
+[awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (85K+ stars) is a popular collection of `DESIGN.md` files that give AI coding tools context about design systems, frameworks, and coding conventions. StyleSeed is fully compatible and designed to complement it.
 
 ---
 
