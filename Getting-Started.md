@@ -74,7 +74,7 @@ src/
     base.css           # Base element styles
     index.css          # Entry point
   components/
-    ui/                # 33 primitive components (shadcn-style)
+    ui/                # 32 primitive components (shadcn-style)
     patterns/          # composed pattern components
   app/                 # your pages
 ```

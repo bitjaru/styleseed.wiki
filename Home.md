@@ -31,7 +31,7 @@ StyleSeed ships with:
 - **69 design rules** in `DESIGN-LANGUAGE.md` -- color, typography, layout, charts, interactions, forbidden patterns
 - **14 Claude Code skills** -- `/ss-*` slash commands for generating, motion, and auditing UI
 - **Named motion system** -- 5 seeds (Spring/Silk/Snap/Float/Pulse) + a library of copy-paste keyword moves ([live gallery](https://styleseed-demo.vercel.app/motion))
-- **8 brand skins** -- Toss, Stripe, Linear, Notion, Raycast, Arc, Vercel + 58 via awesome-design-md
+- **7 brand skins** -- Toss, Stripe, Linear, Notion, Raycast, Arc, Vercel + 58 via awesome-design-md
 - **Tailwind CSS v4 theme** -- CSS-first tokens, no `tailwind.config.js`
 - **JSON design tokens** -- framework-agnostic, portable to Figma/native/other platforms
 
